@@ -68,8 +68,9 @@ def create_app(config_name=None):
     register_commands(app)
 
     # Register Blueprints
-    from backend.app.routes import main_bp
+    from backend.app.routes import main_bp, auth_bp
     app.register_blueprint(main_bp, url_prefix='/api/v1')
+    app.register_blueprint(auth_bp, url_prefix='/api/v1/auth')
 
     # Auto-sync tables in app context
     with app.app_context():
