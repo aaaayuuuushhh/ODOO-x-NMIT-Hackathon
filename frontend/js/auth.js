@@ -83,7 +83,7 @@ function setupHRLoginForm() {
       const res = await AuthAPI.loginHR(email, password);
       showToast("HR Authentication successful! Redirecting...", "success", "HR Access Granted");
       setTimeout(() => {
-        window.location.href = "employee-dashboard.html"; // Redirection to employee dashboard for Team Member 1 prototype
+        window.location.href = "hr-dashboard.html"; // Redirection to HR Admin Dashboard
       }, 600);
     } catch (err) {
       setButtonLoading(submitBtn, false, "Sign In to HR Portal");
