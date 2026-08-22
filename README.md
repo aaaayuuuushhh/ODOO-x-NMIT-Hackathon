@@ -56,36 +56,21 @@ Employees get a self-service workspace, while HR/Admin users get organization-wi
 
 
 ## Employee Profile
+<img width="1600" height="899" alt="employeprofile" src="https://github.com/user-attachments/assets/97662389-1c3a-4bd8-b648-95f5647e7d87" />
 
-> Add the final Employee Profile screenshot here.
 
-```text
-docs/screenshots/employee-profile.png
-```
+## Employee Attendanc
+<img width="1600" height="898" alt="attendance" src="https://github.com/user-attachments/assets/933f1580-afa8-4476-b72d-3ed11fac180d" />
 
-## Employee Attendance
-
-> Add the final Employee Attendance screenshot here.
-
-```text
-docs/screenshots/employee-attendance.png
-```
 
 ## Employee Leave
+<img width="1600" height="889" alt="leave" src="https://github.com/user-attachments/assets/1af1ab1f-72a6-4564-bdc3-df0a26e3de15" />
 
-> Add the final Employee Leave screenshot here.
-
-```text
-docs/screenshots/employee-leave.png
-```
 
 ## HR Dashboard
 
-> Add the final HR Dashboard screenshot here.
+<img width="1599" height="995" alt="hr" src="https://github.com/user-attachments/assets/6dab8c2e-22ff-4865-b424-b987a86a50e7" />
 
-```text
-docs/screenshots/hr-dashboard.png
-```
 
 ## HR Employee Management
 
