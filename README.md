@@ -30,6 +30,75 @@ Payroll
 
 ---
 
+## ⚡ Quickstart Guide (Backend)
+
+### 1. Environment Setup
+```bash
+python -m venv .venv
+# On Windows PowerShell:
+.\.venv\Scripts\Activate.ps1
+# On Linux/macOS:
+source .venv/bin/activate
+```
+
+### 2. Install Dependencies
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Environment Variables
+Copy `.env.example` to `.env` and configure your database string:
+```bash
+cp .env.example .env
+```
+
+### 4. Running the Server & DB Sync
+```bash
+python run.py
+```
+
+API will be accessible at: `http://localhost:5000/api/v1`
+
+- Health check: `GET http://localhost:5000/api/v1/health`
+- Sync status: `GET http://localhost:5000/api/v1/db/sync-status`
+
+### 5. Database CLI Commands
+```bash
+flask --app run.py db-status
+flask --app run.py db-sync
+flask --app run.py db-seed
+```
+
+### 6. Running Automated Tests
+```bash
+pytest
+```
+
+---
+
+## 🏗️ Architecture Overview
+
+```text
+backend/
+├── app/
+│   ├── __init__.py           # Application Factory & Auto DB Sync
+│   ├── commands.py           # CLI commands (db-sync, db-seed, db-status)
+│   ├── config.py             # Multi-environment Config
+│   ├── extensions.py         # DB, Migrate, JWT, CORS
+│   ├── common/               # Errors, Responses, Decorators
+│   ├── models/               # SQLAlchemy Data Models (User, Employee, etc.)
+│   ├── services/             # Database Synchronization & Seed Service
+│   └── routes.py             # System & API routes
+├── database/                 # Schema & Seed SQL scripts
+├── tests/                    # Pytest Automated Test Suite
+├── .env.example              # Environment variables template
+├── requirements.txt          # Dependencies
+├── config.py                 # Root config import
+└── run.py                    # Server Entry Point
+```
+
+---
+
 ## 🎯 Project Goals
 
 * Secure user authentication
@@ -49,7 +118,6 @@ Payroll
 ### Employee
 
 Employees can:
-
 * Access their profile
 * View personal and job information
 * View salary information
@@ -63,7 +131,6 @@ Employees can:
 ### Admin / HR Officer
 
 Admin/HR users can:
-
 * Manage employees
 * View employee information
 * Monitor attendance
@@ -78,469 +145,44 @@ Admin/HR users can:
 ## ✨ Core Features
 
 ### 🔐 Authentication & Authorization
-
-* Sign Up
-* Sign In
-* Email verification
-* Role-based authentication
-* Protected routes
-* Secure password handling
+* Sign Up / Sign In
+* Role-based authentication (`EMPLOYEE`, `HR`, `ADMIN`)
+* Protected routes via JWT
+* Secure password hashing
 
 ### 👤 Employee Management
-
-* Employee profiles
-* Personal information
-* Job information
-* Profile picture
-* Employee documents
+* Employee profiles & details
+* Profile picture & documents
 * Salary structure visibility
 
 ### ⏱️ Attendance Management
-
-* Employee check-in
-* Employee check-out
-* Daily attendance
-* Weekly attendance
-* Attendance status:
-
-  * Present
-  * Absent
-  * Half-day
-  * Leave
+* Employee check-in / check-out
+* Daily & weekly attendance
+* Status: Present, Absent, Half-day, Leave
+* Total hours calculation
 
 ### 📝 Leave Management
-
-Employees can:
-
-* Select leave type
-* Choose start and end dates
-* Add remarks
-* Submit leave requests
-* Track request status
-
-Supported leave types:
-
-* Paid Leave
-* Sick Leave
-* Unpaid Leave
-
-Leave request statuses:
-
-* Pending
-* Approved
-* Rejected
-
-HR/Admin users can review, approve, reject, and comment on requests.
+* Paid, Sick, and Unpaid leave types
+* Pending, Approved, and Rejected statuses
+* HR approval & comments workflow
 
 ### 💰 Payroll & Salary
-
-Employees:
-
-* View their salary/payroll information
-* Access salary details in read-only mode
-
-Admin/HR:
-
-* View employee payroll
-* Update salary structures
-* Maintain payroll information
-
-### 🔔 Notifications
-
-Planned notification support for:
-
-* Leave requests
-* Leave approvals
-* Leave rejections
-* Attendance alerts
-* HR-related updates
-
-### 📊 Reports & Analytics
-
-Planned reporting capabilities for HR/Admin users, including attendance and payroll-related reports.
-
----
-
-## 🏗️ System Architecture
-
-Dayflow follows a layered architecture:
-
-```text
-                ┌──────────────────────┐
-                │      Frontend        │
-                │   Web Application    │
-                └──────────┬───────────┘
-                           │
-                           │ REST / JSON
-                           ▼
-                ┌──────────────────────┐
-                │       Backend        │
-                │   Flask REST API     │
-                └──────────┬───────────┘
-                           │
-                           │ SQLAlchemy
-                           ▼
-                ┌──────────────────────┐
-                │      Database        │
-                │     PostgreSQL       │
-                └──────────────────────┘
-```
-
-The backend is planned as a frontend-independent REST API using Flask, SQLAlchemy and PostgreSQL.
-
----
-
-## 🛠️ Technology Stack
-
-### Frontend
-
-* HTML / CSS / JavaScript
-* Frontend framework/components as finalized by the team
-
-### Backend
-
-* Python
-* Flask
-* REST API
-* SQLAlchemy
-* JWT Authentication
-* Marshmallow
-* Flask-CORS
-
-### Database
-
-* PostgreSQL
-
-### Development & Tools
-
-* Git
-* GitHub
-* VS Code
-* Postman
-* Swagger / OpenAPI
-* Docker
-
-The backend architecture document specifies Python 3.12+, Flask, PostgreSQL, SQLAlchemy, JWT, Argon2id, Marshmallow, Flask-CORS, Pytest, Swagger/OpenAPI, Docker and related deployment tooling.
+* Salary structure & payslip visibility
+* Monthly payroll records
 
 ---
 
 ## 👨‍💻 Team
 
-| Team Member | Role               | Responsibility                                                 |
-| ----------- | ------------------ | -------------------------------------------------------------- |
-| **Aayush**  | Frontend Lead      | UI/UX, frontend architecture, integration                      |
-| **Manas**   | Frontend Developer | UI components, frontend implementation, responsive design      |
-| **Souvik**  | Database Manager   | PostgreSQL, schema, relationships, queries, data integrity     |
-| **Saswata** | Backend Developer  | Flask API, authentication, business logic, backend integration |
-
----
-
-## 📁 Planned Project Structure
-
-```text
-DAYFLOW/
-│
-├── frontend/
-│   ├── pages/
-│   ├── components/
-│   ├── styles/
-│   ├── assets/
-│   └── ...
-│
-├── backend/
-│   ├── app/
-│   ├── models/
-│   ├── routes/
-│   ├── services/
-│   ├── schemas/
-│   ├── utils/
-│   └── tests/
-│
-├── database/
-│   ├── schema/
-│   ├── migrations/
-│   └── seed/
-│
-├── docs/
-│   ├── PRD/
-│   ├── architecture/
-│   └── diagrams/
-│
-├── .gitignore
-├── README.md
-└── ...
-```
-
-The proposed backend structure includes separate models, schemas, routes, services, utilities, error handlers, migrations, tests, and deployment configuration.
-
----
-
-## 🔄 Main User Flows
-
-### Employee Login
-
-```text
-Open Dayflow
-      ↓
-Sign In
-      ↓
-Enter Email + Password
-      ↓
-Validate Credentials
-      ↓
-Employee Dashboard
-      ↓
-Access Employee Features
-```
-
-### Employee Leave Request
-
-```text
-Employee Dashboard
-      ↓
-Leave Requests
-      ↓
-Apply for Leave
-      ↓
-Select Leave Type
-      ↓
-Select Date Range
-      ↓
-Add Remarks
-      ↓
-Submit
-      ↓
-Pending
-      ↓
-HR Review
-      ↓
-Approved / Rejected
-      ↓
-Employee Record Updated
-```
-
-### Attendance
-
-```text
-Employee Dashboard
-      ↓
-Attendance
-      ↓
-Check In
-      ↓
-Workday
-      ↓
-Check Out
-      ↓
-Attendance Record Updated
-```
-
-### HR Leave Approval
-
-```text
-HR Dashboard
-      ↓
-Leave Requests
-      ↓
-Select Employee Request
-      ↓
-Review Details
-      ↓
-Approve / Reject
-      ↓
-Optional Comment
-      ↓
-Employee Record Updated
-```
-
-These flows follow the documented Dayflow product workflow.
-
----
-
-## 🔒 Security Requirements
-
-Dayflow is designed with security as a core requirement.
-
-* Secure authentication
-* Passwords must not be stored in plaintext
-* Role-based authorization
-* Employee data isolation
-* Protected payroll information
-* Restricted administrative functions
-
----
-
-## 📱 Responsive Design
-
-The application should support:
-
-* Desktop
-* Laptop
-* Tablet
-* Mobile browsers
-
----
-
-## 📌 Project Status
-
-### Current Stage
-
-**🚧 Hackathon Development**
-
-### Progress
-
-* [x] Requirements analysis
-* [x] Product planning
-* [x] System workflow planning
-* [x] Team responsibilities defined
-* [ ] Frontend setup
-* [ ] Backend setup
-* [ ] Database setup
-* [ ] Authentication
-* [ ] Employee management
-* [ ] Attendance
-* [ ] Leave management
-* [ ] Payroll
-* [ ] Notifications
-* [ ] Reports
-* [ ] Frontend-backend integration
-* [ ] Testing
-* [ ] Deployment
-* [ ] Final demo preparation
-
----
-
-## 📈 Development Strategy
-
-The project will be developed incrementally and pushed to GitHub regularly.
-
-### Development Cycle
-
-```text
-Plan
- ↓
-Implement
- ↓
-Test
- ↓
-Integrate
- ↓
-Commit
- ↓
-Push to GitHub
- ↓
-Repeat
-```
-
-Team members should keep their work organized and communicate API/database changes before integration.
-
----
-
-## 🤝 Contribution Guidelines
-
-Each team member should:
-
-1. Work on their assigned module.
-2. Create meaningful commits.
-3. Pull the latest changes before starting major work.
-4. Test changes before pushing.
-5. Avoid directly modifying another member's module without communication.
-6. Clearly describe completed work in commits.
-
-### Suggested Commit Format
-
-```text
-feat: add employee dashboard
-feat: implement leave API
-fix: resolve attendance validation
-db: create employee table
-ui: improve login page
-docs: update README
-```
-
----
-
-## 📋 MVP Scope
-
-The MVP focuses on:
-
-### Phase 1 — Authentication
-
-* Sign Up
-* Sign In
-* Email verification
-* Role selection
-* Role-based access
-
-### Phase 2 — Employee Management
-
-* Employee profile
-* Profile editing
-
-### Phase 3 — Attendance
-
-* Check-in
-* Check-out
-* Attendance records
-* Attendance views
-
-### Phase 4 — Leave Management
-
-* Leave application
-* Leave history
-* HR approval/rejection
-
-### Phase 5 — Payroll
-
-* Salary visibility
-* Payroll management
-
-Additional features such as notifications and reports can be integrated as development progresses.
-
----
-
-## 🏆 Hackathon Objective
-
-Build a functional, connected, and user-friendly HRMS rather than a collection of disconnected pages.
-
-The final application should demonstrate a complete working flow:
-
-```text
-User Authentication
-        ↓
-Role Detection
-        ↓
-Employee / HR Dashboard
-        ↓
-Data Creation / Updates
-        ↓
-Backend Processing
-        ↓
-Database Persistence
-        ↓
-HR Review / Approval
-        ↓
-Updated Employee Interface
-```
-
----
-
-## 📚 Documentation
-
-Project documentation will be maintained in the `/docs` directory as development progresses.
-
-Documentation will include:
-
-* Product Requirements Document
-* Application Workflow
-* Backend Architecture
-* Database Design
-* API Documentation
-* Testing Documentation
-* Deployment Documentation
+| Team Member | Role | Responsibility |
+| ----------- | ---- | -------------- |
+| **Aayush** | Frontend Lead | UI/UX, frontend architecture, integration |
+| **Manas** | Frontend Developer | UI components, frontend implementation |
+| **Souvik** | Database Manager | PostgreSQL, schema, relationships |
+| **Saswata** | Backend Developer | Flask API, authentication, business logic |
 
 ---
 
 ## 📄 License
 
-This project is developed as a hackathon project by the Dayflow team.
+This project is developed for the NMIT Hackathon by Team Dayflow.
