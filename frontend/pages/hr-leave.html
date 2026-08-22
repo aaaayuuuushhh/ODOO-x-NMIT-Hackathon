@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pending Leave Requests — DEMURE HRMS</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Global Custom Styles -->
+  <link rel="stylesheet" href="../css/styles.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#f4f5f8] text-slate-900 min-h-screen flex">
+
+  <!-- Persistent Dark HR Sidebar (#181920) -->
+  <aside id="dayflow-sidebar" class="w-64 shrink-0 hidden lg:block h-screen sticky top-0 z-40 bg-[#181920]"></aside>
+
+  <!-- Main Content Layout Area -->
+  <div class="flex-1 flex flex-col min-w-0">
+    
+    <!-- Top Dark HR Header (#121319) with Employee Switcher Dropdown -->
+    <div id="dayflow-header"></div>
+
+    <!-- Main Workspace Area -->
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full space-y-6">
+
+      <!-- Header Title & Filter Buttons (Matching Screen 4 of HR Reference) -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Pending Leave Requests</h1>
+          <p class="text-xs text-slate-500 font-semibold mt-0.5">Review and decide employee time-off applications.</p>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="filterLeaveTab('all')" class="px-3 py-1.5 rounded-xl bg-slate-900 text-white font-bold text-xs">All Requests</button>
+          <button onclick="filterLeaveTab('pending')" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 font-bold text-xs">Pending</button>
+          <button onclick="filterLeaveTab('approved')" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 font-bold text-xs">Approved</button>
+          <button onclick="filterLeaveTab('rejected')" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 font-bold text-xs">Rejected</button>
+        </div>
+      </div>
+
+      <!-- Pending Leave Requests Table Card (Matching Screen 4 of HR Reference) -->
+      <section class="demure-card p-6 space-y-4">
+        
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <h3 class="text-sm font-bold text-slate-900">Organization Leave Approval Register</h3>
+          <span class="text-xs font-bold text-slate-400">Class metrics ▾</span>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-100">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200/80 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <th class="py-3 px-4">Employee</th>
+                <th class="py-3 px-4">Leave Type</th>
+                <th class="py-3 px-4">Date Range</th>
+                <th class="py-3 px-4">Remark</th>
+                <th class="py-3 px-4">Status</th>
+                <th class="py-3 px-4">HR Comments</th>
+                <th class="py-3 px-4">Decision Actions</th>
+              </tr>
+            </thead>
+            <tbody id="hr-leave-tbody">
+              <!-- Rendered dynamically by hr-leave.js -->
+            </tbody>
+          </table>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Core Scripts -->
+  <script src="../js/mock-data.js"></script>
+  <script src="../js/state.js"></script>
+  <script src="../js/api/config.js"></script>
+  <script src="../js/api/auth-api.js"></script>
+  <script src="../js/api/leave-api.js"></script>
+  <script src="../js/hr-common.js"></script>
+  <script src="../js/hr-leave.js"></script>
+
+</body>
+</html>
