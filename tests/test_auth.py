@@ -64,7 +64,7 @@ def test_user_login_with_email(client):
 
 def test_user_login_with_employee_id(client):
     payload = {
-        "identifier": "EMP-002",
+        "identifier": "EMP-011",
         "password": "Password123!"
     }
 
@@ -124,3 +124,17 @@ def test_change_password(client, app):
     # Test login with new password
     login_res = client.post('/api/v1/auth/login', json={"identifier": "pass.user@dayflow.internal", "password": "NewSecretPass456!"})
     assert login_res.status_code == 200
+
+
+def test_email_verification_flow(client):
+    # 1. Request verification OTP
+    res = client.post('/api/v1/auth/send-verification', json={"email": "aayush.sharma@dayflow.demo"})
+    assert res.status_code == 200
+    json_data = res.get_json()
+    assert json_data['success'] is True
+    otp_code = json_data['data']['verification_code']
+
+    # 2. Verify OTP
+    verify_res = client.post('/api/v1/auth/verify-email', json={"email": "aayush.sharma@dayflow.demo", "code": otp_code})
+    assert verify_res.status_code == 200
+    assert verify_res.get_json()['success'] is True

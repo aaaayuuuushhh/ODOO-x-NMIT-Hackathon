@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HR Overview Dashboard — DAYFLOW HRMS</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Global Custom Styles -->
+  <link rel="stylesheet" href="../css/styles.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#f4f5f8] text-slate-900 min-h-screen flex">
+
+  <!-- Persistent Dark HR Sidebar (#181920) -->
+  <aside id="dayflow-sidebar" class="w-64 shrink-0 hidden lg:block h-screen sticky top-0 z-40 bg-[#181920]"></aside>
+
+  <!-- Main Content Layout Area -->
+  <div class="flex-1 flex flex-col min-w-0">
+    
+    <!-- Top Dark HR Header (#121319) with Employee Switcher Dropdown -->
+    <div id="dayflow-header"></div>
+
+    <!-- Main Workspace Area -->
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full space-y-6">
+
+      <!-- Header Title -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">HR Overview Dashboard</h1>
+          <p class="text-xs text-slate-500 font-semibold mt-0.5">Organization-wide workforce control panel.</p>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="hr-employees.html" class="px-4 py-2 rounded-xl bg-slate-900 text-white font-bold text-xs hover:bg-slate-800 transition-all">
+            Employee Directory
+          </a>
+          <a href="hr-leave.html" class="px-4 py-2 rounded-xl bg-purple-600 text-white font-bold text-xs hover:bg-purple-700 shadow-md shadow-purple-500/20 transition-all">
+            Review Leave Requests
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Action Cards Grid (6 Action Cards matching Screen 1 in HR Reference Image) -->
+      <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+        
+        <!-- Action Card 1: Daily Attendance -->
+        <a href="hr-attendance.html" class="dayflow-card p-4 flex flex-col items-center text-center space-y-2 hover:shadow-md transition-all group">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <span class="text-xs font-extrabold text-slate-900">Daily Attendance</span>
+          <span class="text-[10px] font-bold text-emerald-600" id="hr-dash-present">3 Present</span>
+        </a>
+
+        <!-- Action Card 2: My Leave Requests -->
+        <a href="hr-leave.html" class="dayflow-card p-4 flex flex-col items-center text-center space-y-2 hover:shadow-md transition-all group">
+          <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center group-hover:bg-rose-600 group-hover:text-white transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          </div>
+          <span class="text-xs font-extrabold text-slate-900">Leave Requests</span>
+          <span class="text-[10px] font-bold text-rose-600" id="hr-dash-pending">1 Pending</span>
+        </a>
+
+        <!-- Action Card 3: My Payslips -->
+        <a href="hr-payroll.html" class="dayflow-card p-4 flex flex-col items-center text-center space-y-2 hover:shadow-md transition-all group">
+          <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <span class="text-xs font-extrabold text-slate-900">Payroll Overview</span>
+          <span class="text-[10px] font-bold text-indigo-600">Company CTC</span>
+        </a>
+
+        <!-- Action Card 4: Daily Attendance (Repeat) -->
+        <a href="hr-attendance.html" class="dayflow-card p-4 flex flex-col items-center text-center space-y-2 hover:shadow-md transition-all group">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <span class="text-xs font-extrabold text-slate-900">Shift Logs</span>
+          <span class="text-[10px] font-bold text-slate-500" id="hr-dash-absent">0 Absent</span>
+        </a>
+
+        <!-- Action Card 5: My Payslips (Repeat) -->
+        <a href="hr-payroll.html" class="dayflow-card p-4 flex flex-col items-center text-center space-y-2 hover:shadow-md transition-all group">
+          <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center group-hover:bg-rose-600 group-hover:text-white transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+          </div>
+          <span class="text-xs font-extrabold text-slate-900">Disbursement</span>
+          <span class="text-[10px] font-bold text-slate-500">Auto Calc</span>
+        </a>
+
+        <!-- Action Card 6: My Pins -->
+        <a href="hr-employees.html" class="dayflow-card p-4 flex flex-col items-center text-center space-y-2 hover:shadow-md transition-all group">
+          <div class="w-12 h-12 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center group-hover:bg-purple-600 group-hover:text-white transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+          </div>
+          <span class="text-xs font-extrabold text-slate-900">Total Workforce</span>
+          <span class="text-[10px] font-bold text-purple-600" id="hr-dash-total-emp">5 Members</span>
+        </a>
+
+      </section>
+
+      <!-- Main Two-Column Layout (Recent Alerts Left + this Week's hours Bar Chart Right) -->
+      <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        <!-- Left Column: Recent Alerts -->
+        <div class="dayflow-card p-6 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <h3 class="text-sm font-bold text-slate-900">Recent Alerts</h3>
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-rose-50 text-rose-600 border border-rose-200">Active Warning</span>
+          </div>
+
+          <div id="hr-dash-alerts-list" class="space-y-3">
+            <!-- Rendered dynamically by hr-dashboard.js -->
+          </div>
+        </div>
+
+        <!-- Right Column: this Week's hours Bar Chart (Matching Screen 1 HR Reference Image) -->
+        <div class="lg:col-span-2 dayflow-card p-6 flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div>
+                <h3 class="text-sm font-bold text-slate-900">this Week's hours</h3>
+                <span class="text-[10px] font-semibold text-slate-400">148,014,305만 Weekly Punch Log</span>
+              </div>
+              <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">+4.2% Increase</span>
+            </div>
+
+            <!-- Bar Chart Component -->
+            <div id="hr-dash-week-bars" class="h-40 flex items-end justify-between gap-3 pt-6 border-b border-slate-200 pb-2">
+              <!-- Rendered dynamically by hr-dashboard.js -->
+            </div>
+          </div>
+
+          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-between text-xs">
+            <span class="font-bold text-slate-500">Average Weekly Workforce Hours:</span>
+            <span class="font-extrabold text-slate-900">148 Hours Total</span>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Core Scripts -->
+  <script src="../js/mock-data.js"></script>
+  <script src="../js/state.js"></script>
+  <script src="../js/api/config.js"></script>
+  <script src="../js/api/auth-api.js"></script>
+  <script src="../js/api/attendance-api.js"></script>
+  <script src="../js/api/leave-api.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/hr-dashboard.js"></script>
+  <script src="../js/email-outbox-widget.js"></script>
+
+</body>
+</html>

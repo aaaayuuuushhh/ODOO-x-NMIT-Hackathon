@@ -14,6 +14,7 @@ class AttendanceStatus(str, enum.Enum):
 class LeaveType(str, enum.Enum):
     PAID = 'PAID'
     SICK = 'SICK'
+    CASUAL = 'CASUAL'
     UNPAID = 'UNPAID'
 
 class LeaveStatus(str, enum.Enum):

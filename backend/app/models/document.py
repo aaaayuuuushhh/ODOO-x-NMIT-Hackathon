@@ -12,6 +12,14 @@ class Document(db.Model):
     file_path = db.Column(db.Text, nullable=False)
     uploaded_at = db.Column(db.DateTime(timezone=True), nullable=False, default=datetime.utcnow)
 
+    @property
+    def file_url(self):
+        return self.file_path
+
+    @property
+    def created_at(self):
+        return self.uploaded_at
+
     def to_dict(self):
         return {
             'id': self.id,
@@ -19,7 +27,9 @@ class Document(db.Model):
             'document_name': self.document_name,
             'document_type': self.document_type,
             'file_path': self.file_path,
+            'file_url': self.file_path,
             'uploaded_at': self.uploaded_at.isoformat() if self.uploaded_at else None,
+            'created_at': self.uploaded_at.isoformat() if self.uploaded_at else None,
         }
 
     def __repr__(self):

@@ -58,3 +58,59 @@ def trigger_db_sync():
 
     _, summary = get_database_sync_summary()
     return success_response(data=summary, message="Database successfully synchronized and verified.", status_code=200)
+
+
+@main_bp.route('/email/test-smtp', methods=['GET'])
+def test_smtp():
+    """Verifies SMTP connection credentials are valid without sending a real email."""
+    from backend.app.services.email_service import test_smtp_connection
+    ok, msg = test_smtp_connection()
+    if ok:
+        return success_response(data={"smtp_ok": True, "message": msg}, message=msg, status_code=200)
+    else:
+        return error_response(message=msg, code="SMTP_CONNECTION_FAILED", status_code=503)
+
+
+@main_bp.route('/email/test', methods=['POST'])
+def send_test_email():
+    """
+    Sends a real test email to verify end-to-end delivery.
+    POST body (JSON): { "to": "recipient@example.com" }   (optional — defaults to HR_NOTIFICATION_EMAIL)
+    """
+    import os
+    from backend.app.services.email_service import send_email
+    data = request.get_json(silent=True) or {}
+    hr_email = os.environ.get("HR_NOTIFICATION_EMAIL", "souvikkhaitan@gmail.com")
+    to_email = data.get("to", hr_email).strip()
+
+    body_text = (
+        "This is a test email from Dayflow HRMS.\n\n"
+        "If you received this, your SMTP configuration is working correctly!\n\n"
+        "Regards,\nDayflow HRMS"
+    )
+    body_html = """
+<!DOCTYPE html>
+<html>
+<body style="font-family:'Segoe UI',Arial,sans-serif;background:#f4f6fb;margin:0;padding:20px;">
+  <div style="max-width:520px;margin:auto;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.08);">
+    <div style="background:linear-gradient(135deg,#4f46e5,#7c3aed);padding:28px 32px;text-align:center;">
+      <h1 style="color:#fff;margin:0;font-size:20px;">&#x2705; Email Test Successful</h1>
+      <p style="color:rgba(255,255,255,0.85);margin:8px 0 0;font-size:13px;">Dayflow HRMS — SMTP Verification</p>
+    </div>
+    <div style="padding:28px 32px;">
+      <p style="color:#374151;font-size:15px;">Your SMTP configuration is working correctly!</p>
+      <p style="color:#374151;font-size:14px;">Leave request notifications will now be delivered to this inbox whenever an employee submits a leave application.</p>
+    </div>
+    <div style="background:#f9fafb;padding:14px 32px;text-align:center;border-top:1px solid #e5e7eb;">
+      <p style="color:#9ca3af;font-size:12px;margin:0;">Dayflow HRMS &bull; Automated Test &bull; Do not reply</p>
+    </div>
+  </div>
+</body>
+</html>"""
+
+    ok, entry = send_email(to_email, "[Dayflow HRMS] Test Email — SMTP Verification", body_text, body_html)
+    return success_response(
+        data={"delivered_to": to_email, "entry": entry},
+        message=f"Test email dispatched to {to_email}. Check server logs for SMTP result.",
+        status_code=200
+    )

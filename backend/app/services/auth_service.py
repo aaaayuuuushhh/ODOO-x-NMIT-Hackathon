@@ -73,6 +73,11 @@ def register_user(data):
         user_data = user.to_dict()
         user_data['employee'] = employee.to_dict()
 
+        # Send OTP verification email
+        from backend.app.services.email_service import send_verification_otp
+        otp_code = send_verification_otp(user.email)
+        user_data['verification_code'] = otp_code
+
         return True, {
             'access_token': access_token,
             'user': user_data
@@ -115,6 +120,11 @@ def login_user(identifier, password):
         if user.employee:
             user_dict['employee'] = user.employee.to_dict()
 
+        # Send login notification email to user's registered email address
+        from backend.app.services.email_service import send_login_alert_email
+        user_name = user.employee.full_name if user.employee else user.email
+        send_login_alert_email(user.email, user_name=user_name)
+
         return True, {
             'access_token': access_token,
             'user': user_dict
@@ -123,6 +133,50 @@ def login_user(identifier, password):
     except Exception as e:
         logger.error(f"Login error: {str(e)}", exc_info=True)
         return False, f"Authentication failed: {str(e)}", 500
+
+
+def request_email_verification(email):
+    """
+    Sends an email verification OTP code to the specified email.
+    """
+    try:
+        user = User.query.filter_by(email=email.strip().lower()).first()
+        if not user:
+            return False, "User with this email address was not found.", 404
+
+        from backend.app.services.email_service import send_verification_otp
+        otp_code = send_verification_otp(user.email)
+        return True, {
+            'message': f"Verification code sent to {user.email}",
+            'email': user.email,
+            'verification_code': otp_code
+        }, 200
+    except Exception as e:
+        logger.error(f"Request email verification error: {str(e)}", exc_info=True)
+        return False, f"Failed to send verification email: {str(e)}", 500
+
+
+def verify_email_otp(email, code):
+    """
+    Verifies the OTP code for the user and marks is_email_verified as True in DB.
+    """
+    try:
+        email_clean = email.strip().lower()
+        from backend.app.services.email_service import verify_user_otp
+        success, msg = verify_user_otp(email_clean, code)
+        if not success:
+            return False, msg, 400
+
+        user = User.query.filter_by(email=email_clean).first()
+        if user:
+            user.is_email_verified = True
+            db.session.commit()
+
+        return True, "Email successfully verified!", 200
+    except Exception as e:
+        db.session.rollback()
+        logger.error(f"Verify OTP error: {str(e)}", exc_info=True)
+        return False, f"Email verification failed: {str(e)}", 500
 
 
 def get_current_user_profile(user_id):
@@ -159,3 +213,4 @@ def change_password(user_id, old_password, new_password):
         db.session.rollback()
         logger.error(f"Change password error: {str(e)}", exc_info=True)
         return False, f"Failed to change password: {str(e)}", 500
+

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alex Morgan - Full Profile — DAYFLOW HRMS</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Global Custom Styles -->
+  <link rel="stylesheet" href="../css/styles.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#f4f5f8] text-slate-900 min-h-screen flex">
+
+  <!-- Persistent Dark HR Sidebar (#181920) -->
+  <aside id="dayflow-sidebar" class="w-64 shrink-0 hidden lg:block h-screen sticky top-0 z-40 bg-[#181920]"></aside>
+
+  <!-- Main Content Layout Area -->
+  <div class="flex-1 flex flex-col min-w-0">
+    
+    <!-- Top Dark HR Header (#121319) with Employee Switcher Dropdown -->
+    <div id="dayflow-header"></div>
+
+    <!-- Main Workspace Area -->
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full space-y-6">
+
+      <!-- Header Title (Matching Screen 2 of HR Reference) -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight" id="hr-prof-title">Alex Morgan - Full Profile</h1>
+          <p class="text-xs text-slate-500 font-semibold mt-0.5">Comprehensive employee management record.</p>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="handleEditEmployeeProfile()" class="px-4 py-2 rounded-xl bg-slate-900 text-white font-bold text-xs hover:bg-slate-800 transition-all">
+            Edit Profile
+          </button>
+          <button onclick="handleSuspendEmployee()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs hover:bg-rose-100 hover:text-rose-700 transition-all">
+            Terminate / Suspend
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Two-Column Layout (Matching Screen 2 of HR Reference) -->
+      <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        <!-- Left Column: Personal Data, Employee ID & Documents (2 Columns wide) -->
+        <div class="lg:col-span-2 space-y-6">
+          
+          <!-- Card 1: Avatar Header & Tabs -->
+          <div class="dayflow-card p-6 space-y-6">
+            <div class="flex items-center gap-4 border-b border-slate-100 pb-4">
+              <img id="hr-prof-avatar" src="" alt="Avatar" class="w-16 h-16 rounded-full object-cover ring-4 ring-purple-500/20">
+              <div>
+                <h2 class="text-xl font-extrabold text-slate-900" id="hr-prof-name">Alex Morgan</h2>
+                <span class="text-xs font-semibold text-slate-500" id="hr-prof-email">online@caitabui.com</span>
+                <span class="text-[9px] font-bold px-2 py-0.5 rounded bg-emerald-50 text-emerald-600 block w-max mt-1">Custom Tasks Active</span>
+              </div>
+            </div>
+
+            <!-- Tabs Row -->
+            <div class="flex items-center gap-6 text-xs font-bold border-b border-slate-100 pb-3">
+              <span class="text-slate-900 border-b-2 border-slate-900 pb-2 cursor-pointer">Personal</span>
+              <span class="text-slate-400 hover:text-slate-700 cursor-pointer">Job</span>
+              <span class="text-slate-400 hover:text-slate-700 cursor-pointer">Salary Docs</span>
+            </div>
+
+            <!-- Personal Data Form -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">Full Name</label>
+                <input type="text" id="hr-prof-val-name" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-900">
+              </div>
+
+              <div>
+                <label class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">Email</label>
+                <input type="email" id="hr-prof-val-email" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-900">
+              </div>
+
+              <div>
+                <label class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">Phone</label>
+                <input type="text" id="hr-prof-val-phone" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-900">
+              </div>
+
+              <div>
+                <label class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">Employee ID ✏️</label>
+                <input type="text" id="hr-prof-id" class="w-full px-3 py-2 bg-slate-100 border border-slate-200 rounded-xl text-xs font-extrabold text-purple-700">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">Address</label>
+              <input type="text" id="prof-val-address" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-900">
+            </div>
+
+          </div>
+
+          <!-- Card 2: Documents Cards (Offer Letter & ID Proof) -->
+          <div class="dayflow-card p-6 space-y-4">
+            <h3 class="text-xs font-extrabold text-slate-400 uppercase tracking-wider">Documents</h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center font-bold">
+                    📄
+                  </div>
+                  <div>
+                    <h5 class="text-xs font-extrabold text-slate-900">Offer Letter</h5>
+                    <span class="text-[10px] text-slate-400">PDF • Verified</span>
+                  </div>
+                </div>
+                <button onclick="showToast('Viewing Offer Letter PDF...', 'info')" class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-700 text-[11px] font-bold">View</button>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold">
+                    🪪
+                  </div>
+                  <div>
+                    <h5 class="text-xs font-extrabold text-slate-900">ID Proof</h5>
+                    <span class="text-[10px] text-slate-400">PASSPORT • Verified</span>
+                  </div>
+                </div>
+                <button onclick="showToast('Viewing ID Proof PDF...', 'info')" class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-700 text-[11px] font-bold">View</button>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Column: Onboarding Checkcard & Checklist Items (Matching Screen 2 HR Reference) -->
+        <div class="space-y-6">
+          
+          <!-- Onboarding Checkcard Graph -->
+          <div class="dayflow-card p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <h3 class="text-sm font-bold text-slate-900">Onboarding Checkcard</h3>
+              <span class="text-[10px] font-semibold text-slate-400">144.0|DF4|84.22</span>
+            </div>
+
+            <!-- Vertical Bar Graph -->
+            <div class="h-28 flex items-end justify-between gap-2 border-b border-slate-200 pb-2">
+              <div class="w-full bg-[#181920] rounded-t-sm" style="height: 30%;"></div>
+              <div class="w-full bg-[#181920] rounded-t-sm" style="height: 70%;"></div>
+              <div class="w-full bg-[#181920] rounded-t-sm" style="height: 100%;"></div>
+              <div class="w-full bg-[#181920] rounded-t-sm" style="height: 40%;"></div>
+              <div class="w-full bg-[#181920] rounded-t-sm" style="height: 50%;"></div>
+            </div>
+            <div class="flex justify-between text-[9px] font-bold text-slate-400">
+              <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+            </div>
+          </div>
+
+          <!-- Onboarding Checklist Items -->
+          <div class="dayflow-card p-6 space-y-4">
+            <h3 class="text-sm font-bold text-slate-900">Onboarding Checklist</h3>
+
+            <div id="hr-prof-checklist-container" class="space-y-2">
+              <!-- Rendered dynamically by hr-profile.js -->
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Core Scripts -->
+  <script src="../js/mock-data.js"></script>
+  <script src="../js/state.js"></script>
+  <script src="../js/api/config.js"></script>
+  <script src="../js/api/auth-api.js"></script>
+  <script src="../js/api/employee-api.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/hr-common.js"></script>
+  <script src="../js/hr-profile.js"></script>
+
+</body>
+</html>
