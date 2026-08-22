@@ -51,17 +51,17 @@
         </div>
       </div>
 
-      <!-- Top Section: Interactive 3D Dark Calendar & Agenda Container (1:1 Match with Reference Image 2) -->
-      <section class="bg-[#111420] text-slate-100 p-6 sm:p-8 rounded-3xl border border-slate-800/80 shadow-2xl space-y-6">
+      <!-- Top Section: Interactive Glassmorphic Light-Blue Theme Calendar & Agenda Container (1:1 Match with Reference Image 1) -->
+      <section class="bg-[#121624]/90 backdrop-blur-xl text-slate-100 p-6 sm:p-8 rounded-3xl border border-slate-700/60 shadow-2xl space-y-6">
         
         <!-- Header Controls Row -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800/80 pb-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-700/60 pb-4">
           <div>
             <h3 class="text-lg font-black text-white tracking-tight">Calendar & Shift Agenda</h3>
             <p class="text-xs text-slate-400 font-medium">Select any date to inspect shift details, clock-in status, and scheduled events.</p>
           </div>
           
-          <div class="flex items-center gap-3 bg-[#181d2c] px-3.5 py-1.5 rounded-2xl border border-slate-700/60">
+          <div class="flex items-center gap-3 bg-[#192033]/90 backdrop-blur-md px-3.5 py-1.5 rounded-2xl border border-slate-700/60 shadow-inner">
             <button onclick="showToast('Previous month', 'info')" class="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-700/50 transition-all">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
             </button>
@@ -75,15 +75,15 @@
         <!-- Main Calendar Split Grid (70% Calendar Grid + 30% Agenda Panel) -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
           
-          <!-- Left Column: 7-Day Date Grid (Reference Image 2) -->
+          <!-- Left Column: 7-Day Date Grid (Reference Image 1) -->
           <div class="lg:col-span-2 space-y-4">
-            <div id="att-calendar-grid" class="grid grid-cols-7 gap-2">
+            <div id="att-calendar-grid" class="grid grid-cols-7 gap-2.5">
               <!-- Rendered dynamically by attendance.js -->
             </div>
           </div>
 
-          <!-- Right Column: Scheduled Shift Agenda & Action Box (Reference Image 2) -->
-          <div class="bg-[#161a27] p-5 rounded-2xl border border-slate-800/80 flex flex-col justify-between space-y-6">
+          <!-- Right Column: Scheduled Shift Agenda & Action Box (Reference Image 1) -->
+          <div class="bg-[#171d2e]/90 backdrop-blur-md p-5 rounded-2xl border border-slate-700/60 shadow-xl flex flex-col justify-between space-y-6">
             
             <!-- Agenda Panel Container -->
             <div id="att-agenda-side-panel">
@@ -91,7 +91,7 @@
             </div>
 
             <!-- Clock-in / Clock Out Action Container -->
-            <div id="att-today-action-container" class="pt-2 border-t border-slate-800/60">
+            <div id="att-today-action-container" class="pt-2 border-t border-slate-700/60">
               <!-- Rendered dynamically by attendance.js -->
             </div>
 

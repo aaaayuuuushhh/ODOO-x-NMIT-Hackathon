@@ -36,48 +36,51 @@ function renderCalendarGrid() {
 
   let html = daysHeader.map(d => `<div class="text-center text-[11px] font-extrabold text-slate-400 py-2 uppercase tracking-wider">${d}</div>`).join('');
 
-  // Offset days
+  // Offset trailing previous month days (27..31)
   for (let i = 0; i < 5; i++) {
     const prevDate = 27 + i;
     html += `
-      <div class="min-h-[85px] p-2.5 rounded-2xl bg-[#141824]/40 border border-slate-800/30 text-slate-600 opacity-40 cursor-not-allowed">
+      <div class="min-h-[92px] p-3 rounded-2xl bg-[#121522]/30 border border-slate-800/30 text-slate-600 opacity-30 cursor-not-allowed">
         <span class="text-xs font-bold block">${prevDate}</span>
       </div>
     `;
   }
 
+  // Active month days (1..31)
   for (let d = 1; d <= daysInMonth; d++) {
     const isToday = d === todayDate;
     const isSelected = d === selectedCalendarDate;
 
+    // Shift data indicator pills inside date cells (matching Reference Image 1)
     let shiftBadgeHtml = "";
     if (d % 7 === 0 || d % 7 === 6) {
-      shiftBadgeHtml = `<div class="mt-2 text-[9px] font-semibold text-slate-500 flex items-center gap-1"><span class="w-1.5 h-3 bg-slate-600 rounded-full"></span> Weekend</div>`;
+      shiftBadgeHtml = `<div class="mt-3 text-[9px] font-semibold text-slate-400/80 flex items-center gap-1.5"><span class="w-1 h-3 bg-slate-600 rounded-full"></span> Weekend</div>`;
     } else if (d === todayDate) {
-      shiftBadgeHtml = `<div class="mt-2 text-[9px] font-bold text-emerald-400 flex items-center gap-1"><span class="w-1.5 h-3 bg-emerald-400 rounded-full"></span> Active Shift</div>`;
+      shiftBadgeHtml = `<div class="mt-3 text-[9px] font-bold text-sky-200 flex items-center gap-1.5"><span class="w-1.5 h-3 bg-sky-400 rounded-full animate-pulse"></span> Active Shift</div>`;
     } else if (d < todayDate) {
-      shiftBadgeHtml = `<div class="mt-2 text-[9px] font-semibold text-blue-300 flex items-center gap-1"><span class="w-1.5 h-3 bg-blue-400 rounded-full"></span> Present 8.5h</div>`;
+      shiftBadgeHtml = `<div class="mt-3 text-[9px] font-semibold text-sky-300 flex items-center gap-1.5"><span class="w-1.5 h-3 bg-sky-400 rounded-full"></span> Present 8.5h</div>`;
     } else if (d === 15 || d === 28) {
-      shiftBadgeHtml = `<div class="mt-2 text-[9px] font-semibold text-amber-300 flex items-center gap-1"><span class="w-1.5 h-3 bg-amber-400 rounded-full"></span> Sick Leave</div>`;
+      shiftBadgeHtml = `<div class="mt-3 text-[9px] font-semibold text-amber-300 flex items-center gap-1.5"><span class="w-1.5 h-3 bg-amber-400 rounded-full"></span> Leave</div>`;
     } else {
-      shiftBadgeHtml = `<div class="mt-2 text-[9px] font-semibold text-slate-400 flex items-center gap-1"><span class="w-1.5 h-3 bg-slate-500 rounded-full"></span> 09:00 - 18:00</div>`;
+      shiftBadgeHtml = `<div class="mt-3 text-[9px] font-semibold text-slate-300/80 flex items-center gap-1.5"><span class="w-1.5 h-3 bg-slate-500 rounded-full"></span> 09:00 - 18:00</div>`;
     }
 
-    let cellStyle = "min-h-[85px] p-2.5 rounded-2xl border transition-all cursor-pointer relative group flex flex-col justify-between ";
+    let cellStyle = "min-h-[92px] p-3 rounded-2xl border backdrop-blur-md transition-all cursor-pointer relative group flex flex-col justify-between ";
 
     if (isSelected) {
-      cellStyle += "bg-gradient-to-br from-blue-600 to-indigo-700 border-blue-400 text-white shadow-xl shadow-blue-500/25 ring-2 ring-blue-400/40";
+      // Light blue glass effect glowing card matching date 4 in Reference Image 1
+      cellStyle += "bg-gradient-to-br from-sky-400/90 via-blue-500/90 to-indigo-600/90 border-sky-300/60 text-white shadow-lg shadow-sky-500/30 ring-2 ring-sky-400/50";
     } else if (isToday) {
-      cellStyle += "bg-[#1d2334] border-blue-500 text-blue-400 ring-1 ring-blue-500/50 hover:bg-[#242c40]";
+      cellStyle += "bg-[#1c2336]/90 border-sky-400 text-sky-300 ring-1 ring-sky-400/50 hover:bg-[#232b42] shadow-md shadow-sky-500/10";
     } else {
-      cellStyle += "bg-[#161a27] border-slate-800/80 text-slate-200 hover:bg-[#1f2538] hover:border-slate-700";
+      cellStyle += "bg-[#181e2e]/80 border-slate-700/60 text-slate-200 hover:bg-[#20283d] hover:border-slate-600 shadow-sm";
     }
 
     html += `
       <div onclick="selectCalendarDay(${d})" class="${cellStyle}">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-black ${isSelected ? 'text-white' : 'text-slate-200'}">${d}</span>
-          ${isToday && !isSelected ? `<span class="w-2 h-2 rounded-full bg-blue-500 animate-ping"></span>` : ''}
+          <span class="text-xs font-black px-1 py-0.5 rounded ${isSelected ? 'text-white' : 'text-slate-200'}">${d}</span>
+          ${isToday && !isSelected ? `<span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span>` : ''}
         </div>
         ${shiftBadgeHtml}
       </div>
@@ -97,15 +100,15 @@ function renderAgendaSidePanel() {
     <div class="space-y-4">
       <div class="flex items-center justify-between border-b border-slate-700/60 pb-3">
         <div>
-          <h4 class="text-sm font-extrabold text-white">Scheduled</h4>
+          <h4 class="text-sm font-extrabold text-white">Scheduled Shift</h4>
           <p class="text-[11px] font-semibold text-slate-400">${date} August, 2026</p>
         </div>
-        <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30">Target 8.0h</span>
+        <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/30">Target 8.0h</span>
       </div>
 
       <div class="space-y-3">
-        <div class="p-3.5 rounded-2xl bg-[#1d2334] border-l-4 border-l-blue-500 border border-slate-700/60 space-y-1">
-          <div class="flex items-center justify-between text-[11px] text-slate-400 font-bold">
+        <div class="p-3.5 rounded-2xl bg-[#1e263a]/90 backdrop-blur-md border-l-4 border-l-sky-400 border border-slate-700/60 space-y-1">
+          <div class="flex items-center justify-between text-[11px] text-slate-300 font-bold">
             <span>09:00 - 18:00</span>
             <span class="text-emerald-400 font-extrabold">Active Shift</span>
           </div>
@@ -113,8 +116,8 @@ function renderAgendaSidePanel() {
           <p class="text-[10px] text-slate-400 font-medium">On-Site Engineering Workspace</p>
         </div>
 
-        <div class="p-3.5 rounded-2xl bg-[#1d2334] border-l-4 border-l-amber-500 border border-slate-700/60 space-y-1">
-          <div class="flex items-center justify-between text-[11px] text-slate-400 font-bold">
+        <div class="p-3.5 rounded-2xl bg-[#1e263a]/90 backdrop-blur-md border-l-4 border-l-amber-400 border border-slate-700/60 space-y-1">
+          <div class="flex items-center justify-between text-[11px] text-slate-300 font-bold">
             <span>10:30 - 11:15</span>
             <span class="text-slate-400">45 min</span>
           </div>
