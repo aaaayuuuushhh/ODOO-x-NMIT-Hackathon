@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HR Admin Sign-in — Dayflow HRMS</title>
+  <title>HR Officer Sign-in — DAYFLOW HRMS</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Global Custom Styles -->
@@ -20,86 +20,121 @@
     }
   </script>
 </head>
-<body class="bg-[#121319] text-slate-100 min-h-screen flex items-center justify-center p-4 selection:bg-purple-500 selection:text-white">
+<body class="bg-[#08090d] text-slate-100 min-h-screen flex items-center justify-center p-4 sm:p-6 selection:bg-purple-500 selection:text-white">
 
-  <!-- Background Decorative Blurs -->
+  <!-- Floating Deep Space Glow Background -->
   <div class="fixed top-1/4 right-1/4 w-96 h-96 bg-purple-600/10 rounded-full blur-3xl pointer-events-none"></div>
 
-  <div class="w-full max-w-sm relative z-10 space-y-6">
+  <!-- Main Split Card (1:1 Combined Reference Image 1 & Image 2) -->
+  <div class="w-full max-w-4xl bg-[#0d0e14] rounded-3xl text-slate-100 shadow-2xl border border-slate-800/80 overflow-hidden flex flex-col md:flex-row relative z-10 my-auto min-h-[580px]">
     
-    <!-- Main Sign-In Card (Matching PDF Top-Left View) -->
-    <div class="bg-white rounded-3xl p-8 text-slate-900 shadow-2xl border border-slate-100 text-center space-y-6">
+    <!-- LEFT PANEL: Dark High-Contrast HR Login Form (Reference Image 1) -->
+    <div class="w-full md:w-1/2 p-8 sm:p-10 flex flex-col justify-between space-y-6 bg-[#0c0d12]">
       
       <!-- Brand Logo Header -->
       <div class="space-y-1">
-        <span class="font-extrabold text-2xl tracking-tight text-slate-900 block">DAYFLOW</span>
-        <span class="text-[10px] font-extrabold tracking-widest text-purple-600 uppercase">HR Administrator Portal</span>
+        <div class="flex items-center gap-2">
+          <span class="font-extrabold text-2xl tracking-tight text-white">DAYFLOW</span>
+          <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-purple-500/20 text-purple-400 border border-purple-500/30 uppercase tracking-widest">HR Portal</span>
+        </div>
+        <span class="text-[11px] font-semibold text-slate-400 block">HR Administrator & Officer Portal</span>
       </div>
 
-      <h2 class="text-xl font-bold text-slate-900 tracking-tight">HR Sign-in</h2>
-
-      <!-- Error Message Box -->
-      <div id="hr-error-box" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold text-left"></div>
-
-      <!-- Login Form -->
-      <form id="hr-login-form" class="space-y-4 text-left">
+      <!-- Main Form Container -->
+      <div class="space-y-6 my-auto">
         
-        <!-- Email Field -->
-        <div>
-          <label for="hr-email" class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">HR Email</label>
-          <input type="email" id="hr-email" required placeholder="hr.admin@dayflow.demo" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 focus:border-slate-900 rounded-xl text-xs font-semibold text-slate-900 transition-all outline-hidden">
-        </div>
+        <!-- HR Sign In Title (Image 1 Style) -->
+        <h2 class="text-3xl font-black text-white tracking-tight">HR Sign In</h2>
 
-        <!-- Password Field -->
-        <div>
-          <label for="hr-password" class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">Password</label>
-          <div class="relative">
-            <input type="password" id="hr-password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 focus:border-slate-900 rounded-xl text-xs font-semibold text-slate-900 transition-all outline-hidden">
-            <button type="button" data-target="hr-password" class="pwd-toggle-btn absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
-            </button>
+        <!-- Error Alert Box -->
+        <div id="hr-error-box" class="hidden p-3 rounded-xl bg-rose-950/80 border border-rose-800/80 text-rose-300 text-xs font-semibold text-left"></div>
+
+        <!-- Login Form -->
+        <form id="hr-login-form" class="space-y-4">
+          
+          <!-- User Name / Email Input (Image 1 Style) -->
+          <div>
+            <label for="hr-email" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mb-1.5">User Name</label>
+            <div class="relative">
+              <input type="email" id="hr-email" required placeholder="hr.admin@dayflow.demo" class="w-full pl-10 pr-4 py-3 bg-[#141620] border border-slate-800 focus:border-purple-500 focus:bg-[#181a26] rounded-xl text-xs font-semibold text-white placeholder-slate-500 transition-all outline-hidden">
+              <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"/></svg>
+            </div>
           </div>
-        </div>
 
-        <!-- Language Selector Row -->
-        <div class="flex items-center justify-between text-[11px] font-bold text-slate-400 py-1">
-          <span>KOR</span>
-          <div class="space-x-1">
-            <span class="text-slate-900">KOR</span>
-            <span>/</span>
-            <span class="hover:text-slate-900 cursor-pointer">EN</span>
+          <!-- Password Input (Image 1 Style) -->
+          <div>
+            <label for="hr-password" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mb-1.5">Password</label>
+            <div class="relative">
+              <input type="password" id="hr-password" required placeholder="Enter Password" class="w-full pl-10 pr-10 py-3 bg-[#141620] border border-slate-800 focus:border-purple-500 focus:bg-[#181a26] rounded-xl text-xs font-semibold text-white placeholder-slate-500 transition-all outline-hidden">
+              <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+              <button type="button" data-target="hr-password" class="pwd-toggle-btn absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-500 hover:text-slate-300">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+              </button>
+            </div>
           </div>
-        </div>
 
-        <!-- Submit Button -->
-        <button type="submit" id="hr-submit-btn" class="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs shadow-md transition-all">
-          <span>Sign In as HR</span>
-        </button>
+          <!-- FORGOT PASSWORD Link (Image 1 Style) -->
+          <div class="flex items-center justify-between text-[11px] font-bold tracking-wider pt-1">
+            <label class="flex items-center gap-2 cursor-pointer text-slate-400 hover:text-slate-300">
+              <input type="checkbox" checked class="w-3.5 h-3.5 rounded bg-slate-900 border-slate-700 text-purple-600 focus:ring-purple-500/30">
+              <span>Remember HR session</span>
+            </label>
+            <a href="#" onclick="showToast('HR recovery email sent.', 'info')" class="text-slate-400 hover:text-purple-400 uppercase">FORGOT PASSWORD?</a>
+          </div>
 
-        <!-- Forgot Password Link -->
-        <div class="text-center pt-1">
-          <a href="#" onclick="showToast('HR password reset instructions sent.', 'info', 'Forgot Password')" class="text-xs font-semibold text-slate-400 hover:text-slate-600">Forgot password</a>
-        </div>
+          <!-- Primary SIGN IN Button (Image 1 Vibrant Electric Blue Style) -->
+          <button type="submit" id="hr-submit-btn" class="w-full py-3.5 px-4 rounded-xl bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-extrabold text-xs uppercase tracking-widest shadow-lg shadow-blue-600/30 transition-all">
+            <span>SIGN IN</span>
+          </button>
 
-      </form>
+          <!-- Quick Autofill HR Demo Credentials Button -->
+          <button type="button" onclick="fillDemoHRCredentials()" class="w-full py-2.5 px-3 rounded-xl bg-purple-950/60 hover:bg-purple-900/80 text-purple-300 text-xs font-bold transition-all border border-purple-800/60">
+            🔑 Click to Fill HR Demo Credentials
+          </button>
+        </form>
+      </div>
 
-      <!-- Quick Demo Credentials Filler -->
-      <div class="pt-3 border-t border-slate-100">
-        <button onclick="fillDemoHRCredentials()" class="w-full py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-all">
-          🔑 Click to Fill HR Demo Credentials
-        </button>
+      <!-- Footer Link (Image 1 Style) -->
+      <div class="pt-4 border-t border-slate-900 text-xs text-slate-500 text-center">
+        Regular Employee? <a href="employee-login.html" class="font-bold text-purple-400 hover:underline">Employee Portal</a>
       </div>
 
     </div>
 
-    <!-- Footer Role Switch Link -->
-    <p class="text-center text-xs text-slate-500">
-      Regular Employee? <a href="employee-login.html" class="font-bold text-white underline">Sign in to Employee Portal</a>
-    </p>
+    <!-- RIGHT PANEL: Animated Blue Flow Graphic & Important Text Overlay (Reference Image 2) -->
+    <div class="w-full md:w-1/2 animated-blue-flow text-white p-8 sm:p-12 flex flex-col justify-between relative min-h-[320px] md:min-h-auto">
+      
+      <!-- Top Decorative Bar -->
+      <div class="relative z-10 flex items-center justify-between">
+        <span class="text-[10px] font-extrabold tracking-widest uppercase px-3 py-1 bg-white/10 backdrop-blur-md rounded-full border border-white/20 text-blue-200">DAYFLOW HR ADMIN</span>
+        <div class="flex items-center gap-1.5 text-xs font-bold text-blue-200">
+          <span class="text-white">EN</span>
+          <span>/</span>
+          <span class="hover:text-white cursor-pointer">KOR</span>
+        </div>
+      </div>
+
+      <!-- Center Important Text Overlay (Image 1 & Image 2 Style) -->
+      <div class="relative z-10 my-auto space-y-4 max-w-sm">
+        <h3 class="text-2xl sm:text-3xl font-black leading-tight tracking-tight text-white">
+          Organization Control, <br>
+          <span class="text-blue-300">simplified.</span>
+        </h3>
+        <p class="text-xs text-blue-100/80 leading-relaxed font-medium">
+          Comprehensive employee management, automated timesheets, leave approval workflows, and monthly payroll disbursements.
+        </p>
+      </div>
+
+      <!-- Glassmorphic Capsule Badge at Bottom (1:1 with Reference Image 2) -->
+      <div class="relative z-10 p-3.5 rounded-2xl bg-white/10 backdrop-blur-lg border border-white/20 text-[10px] text-blue-100 font-medium text-center shadow-lg">
+        <p>© 2026 Dayflow HRMS • All rights reserved. Every workday, perfectly aligned.</p>
+      </div>
+
+    </div>
 
   </div>
 
-  <!-- Scripts -->
+  <!-- Core Scripts -->
   <script src="../js/mock-data.js"></script>
   <script src="../js/api/config.js"></script>
   <script src="../js/api/auth-api.js"></script>
