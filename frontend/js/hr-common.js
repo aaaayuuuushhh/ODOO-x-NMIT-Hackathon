@@ -152,13 +152,52 @@ function handleSidebarSearch(query) {
   }
 }
 
-async function handleHRLogout() {
-  await AuthAPI.logout();
-  showToast("HR logged out successfully.", "info");
-  setTimeout(() => {
-    window.location.href = "hr-login.html";
-  }, 400);
+function ensureToastContainer() {
+  if (!document.getElementById("toast-container")) {
+    const container = document.createElement("div");
+    container.id = "toast-container";
+    document.body.appendChild(container);
+  }
 }
 
+function showToast(message, type = "info", title = "") {
+  ensureToastContainer();
+  const container = document.getElementById("toast-container");
+  if (!container) return;
+
+  const toast = document.createElement("div");
+  toast.className = `toast-item flex items-start gap-3 p-4 rounded-2xl border glass-card animate-slide-right max-w-md shadow-xl transition-all duration-300 transform fixed bottom-4 right-4 z-50 bg-slate-900 text-white border-slate-700`;
+
+  toast.innerHTML = `
+    <div class="flex-1 min-w-0">
+      ${title ? `<h5 class="font-extrabold text-xs mb-0.5 text-purple-400">${title}</h5>` : ""}
+      <p class="text-xs font-semibold leading-snug text-slate-200">${message}</p>
+    </div>
+  `;
+
+  container.appendChild(toast);
+
+  setTimeout(() => {
+    toast.classList.add("opacity-0", "translate-y-2");
+    setTimeout(() => toast.remove(), 300);
+  }, 3500);
+}
+
+function handleHRLogout() {
+  try {
+    localStorage.removeItem("DAYFLOW_SESSION");
+  } catch (e) {}
+
+  try {
+    if (typeof AuthAPI !== "undefined" && AuthAPI.logout) {
+      AuthAPI.logout();
+    }
+  } catch (e) {}
+
+  const targetUrl = window.location.pathname.includes("/pages/") ? "hr-login.html" : "pages/hr-login.html";
+  window.location.href = targetUrl;
+}
+
+if (!window.showToast) window.showToast = showToast;
 window.handleHRLogout = handleHRLogout;
 window.handleSidebarSearch = handleSidebarSearch;
