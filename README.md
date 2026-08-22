@@ -52,11 +52,8 @@ Employees get a self-service workspace, while HR/Admin users get organization-wi
 
 ## Employee Dashboard
 
-> Add the final Employee Dashboard screenshot here.
+<img width="1600" height="901" alt="employedashboard" src="https://github.com/user-attachments/assets/424c9384-accd-4fa8-a915-ea60b3f20378" />
 
-```text
-docs/screenshots/employee-dashboard.png
-```
 
 ## Employee Profile
 
