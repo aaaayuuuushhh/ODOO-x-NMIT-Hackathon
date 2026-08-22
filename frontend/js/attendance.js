@@ -32,30 +32,98 @@ function renderCalendarGrid() {
   if (monthYearHeader) monthYearHeader.textContent = `${currentMonth} ${currentYear}`;
 
   const daysInMonth = 31;
-  const daysHeader = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const daysHeader = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
-  let html = daysHeader.map(d => `<div class="text-center text-[10px] font-bold text-slate-400 py-1 uppercase">${d}</div>`).join('');
+  let html = daysHeader.map(d => `<div class="text-center text-[11px] font-extrabold text-slate-400 py-2 uppercase tracking-wider">${d}</div>`).join('');
 
   // Offset days
   for (let i = 0; i < 5; i++) {
-    html += `<div class="calendar-day-cell text-slate-300 pointer-events-none">${26 + i}</div>`;
+    const prevDate = 27 + i;
+    html += `
+      <div class="min-h-[85px] p-2.5 rounded-2xl bg-[#141824]/40 border border-slate-800/30 text-slate-600 opacity-40 cursor-not-allowed">
+        <span class="text-xs font-bold block">${prevDate}</span>
+      </div>
+    `;
   }
 
   for (let d = 1; d <= daysInMonth; d++) {
     const isToday = d === todayDate;
     const isSelected = d === selectedCalendarDate;
-    let cellClass = "calendar-day-cell";
 
-    if (isSelected) {
-      cellClass += " active-day";
-    } else if (isToday) {
-      cellClass += " today-cell";
+    let shiftBadgeHtml = "";
+    if (d % 7 === 0 || d % 7 === 6) {
+      shiftBadgeHtml = `<div class="mt-2 text-[9px] font-semibold text-slate-500 flex items-center gap-1"><span class="w-1.5 h-3 bg-slate-600 rounded-full"></span> Weekend</div>`;
+    } else if (d === todayDate) {
+      shiftBadgeHtml = `<div class="mt-2 text-[9px] font-bold text-emerald-400 flex items-center gap-1"><span class="w-1.5 h-3 bg-emerald-400 rounded-full"></span> Active Shift</div>`;
+    } else if (d < todayDate) {
+      shiftBadgeHtml = `<div class="mt-2 text-[9px] font-semibold text-blue-300 flex items-center gap-1"><span class="w-1.5 h-3 bg-blue-400 rounded-full"></span> Present 8.5h</div>`;
+    } else if (d === 15 || d === 28) {
+      shiftBadgeHtml = `<div class="mt-2 text-[9px] font-semibold text-amber-300 flex items-center gap-1"><span class="w-1.5 h-3 bg-amber-400 rounded-full"></span> Sick Leave</div>`;
+    } else {
+      shiftBadgeHtml = `<div class="mt-2 text-[9px] font-semibold text-slate-400 flex items-center gap-1"><span class="w-1.5 h-3 bg-slate-500 rounded-full"></span> 09:00 - 18:00</div>`;
     }
 
-    html += `<div onclick="selectCalendarDay(${d})" class="${cellClass}">${d}</div>`;
+    let cellStyle = "min-h-[85px] p-2.5 rounded-2xl border transition-all cursor-pointer relative group flex flex-col justify-between ";
+
+    if (isSelected) {
+      cellStyle += "bg-gradient-to-br from-blue-600 to-indigo-700 border-blue-400 text-white shadow-xl shadow-blue-500/25 ring-2 ring-blue-400/40";
+    } else if (isToday) {
+      cellStyle += "bg-[#1d2334] border-blue-500 text-blue-400 ring-1 ring-blue-500/50 hover:bg-[#242c40]";
+    } else {
+      cellStyle += "bg-[#161a27] border-slate-800/80 text-slate-200 hover:bg-[#1f2538] hover:border-slate-700";
+    }
+
+    html += `
+      <div onclick="selectCalendarDay(${d})" class="${cellStyle}">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-black ${isSelected ? 'text-white' : 'text-slate-200'}">${d}</span>
+          ${isToday && !isSelected ? `<span class="w-2 h-2 rounded-full bg-blue-500 animate-ping"></span>` : ''}
+        </div>
+        ${shiftBadgeHtml}
+      </div>
+    `;
   }
 
   gridContainer.innerHTML = html;
+  renderAgendaSidePanel();
+}
+
+function renderAgendaSidePanel() {
+  const agendaContainer = document.getElementById("att-agenda-side-panel");
+  if (!agendaContainer) return;
+
+  const date = selectedCalendarDate;
+  agendaContainer.innerHTML = `
+    <div class="space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-700/60 pb-3">
+        <div>
+          <h4 class="text-sm font-extrabold text-white">Scheduled</h4>
+          <p class="text-[11px] font-semibold text-slate-400">${date} August, 2026</p>
+        </div>
+        <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30">Target 8.0h</span>
+      </div>
+
+      <div class="space-y-3">
+        <div class="p-3.5 rounded-2xl bg-[#1d2334] border-l-4 border-l-blue-500 border border-slate-700/60 space-y-1">
+          <div class="flex items-center justify-between text-[11px] text-slate-400 font-bold">
+            <span>09:00 - 18:00</span>
+            <span class="text-emerald-400 font-extrabold">Active Shift</span>
+          </div>
+          <h5 class="text-xs font-bold text-white">Regular Work Shift</h5>
+          <p class="text-[10px] text-slate-400 font-medium">On-Site Engineering Workspace</p>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-[#1d2334] border-l-4 border-l-amber-500 border border-slate-700/60 space-y-1">
+          <div class="flex items-center justify-between text-[11px] text-slate-400 font-bold">
+            <span>10:30 - 11:15</span>
+            <span class="text-slate-400">45 min</span>
+          </div>
+          <h5 class="text-xs font-bold text-white">Engineering Stand-up</h5>
+          <p class="text-[10px] text-slate-400 font-medium">Frontend & Architecture Sync</p>
+        </div>
+      </div>
+    </div>
+  `;
 }
 
 function selectCalendarDay(day) {

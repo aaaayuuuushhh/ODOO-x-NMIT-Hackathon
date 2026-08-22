@@ -51,68 +51,86 @@
         </div>
       </div>
 
-      <!-- Top Grid: Calendar card (Left) + Hours per day Bar Chart (Right) -->
-      <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <!-- Top Section: Interactive 3D Dark Calendar & Agenda Container (1:1 Match with Reference Image 2) -->
+      <section class="bg-[#111420] text-slate-100 p-6 sm:p-8 rounded-3xl border border-slate-800/80 shadow-2xl space-y-6">
         
-        <!-- Left Card: Calendar card (Matching DEMURE PDF Image) -->
-        <div class="demure-card p-6 space-y-4">
-          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-            <h3 class="text-sm font-bold text-slate-900">Calendar card</h3>
-            
-            <div class="flex items-center gap-2">
-              <button onclick="showToast('Previous month', 'info')" class="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
-              </button>
-              <span class="text-xs font-extrabold text-slate-900" id="att-calendar-month-year">August 2026</span>
-              <button onclick="showToast('Next month', 'info')" class="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-              </button>
-            </div>
-          </div>
-
-          <!-- Calendar Days Grid -->
-          <div id="att-calendar-grid" class="grid grid-cols-7 gap-1">
-            <!-- Rendered dynamically by attendance.js -->
-          </div>
-
-          <!-- Clock-in & Clock Out Action Buttons Inside Calendar Card -->
-          <div id="att-today-action-container" class="pt-2">
-            <!-- Rendered dynamically by attendance.js -->
-          </div>
-        </div>
-
-        <!-- Right Card: Hours per day Bar Chart (Matching DEMURE PDF Image) -->
-        <div class="demure-card p-6 flex flex-col justify-between space-y-4">
+        <!-- Header Controls Row -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800/80 pb-4">
           <div>
-            <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
-              <h3 class="text-sm font-bold text-slate-900">Hours per day</h3>
-              <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">8.0h Target</span>
-            </div>
-
-            <!-- Bar Chart Component -->
-            <div class="bar-chart-container border-b border-slate-200 pb-2">
-              <div class="bar-col group" style="height: 60%;"><div class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[10px] font-bold px-1.5 py-0.5 rounded z-20">6.0h</div></div>
-              <div class="bar-col group" style="height: 85%;"><div class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[10px] font-bold px-1.5 py-0.5 rounded z-20">8.5h</div></div>
-              <div class="bar-col group" style="height: 40%;"><div class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[10px] font-bold px-1.5 py-0.5 rounded z-20">4.0h</div></div>
-              <div class="bar-col group" style="height: 90%;"><div class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[10px] font-bold px-1.5 py-0.5 rounded z-20">9.0h</div></div>
-              <div class="bar-col group" style="height: 95%;"><div class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[10px] font-bold px-1.5 py-0.5 rounded z-20">9.5h</div></div>
-              <div class="bar-col group" style="height: 75%;"><div class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[10px] font-bold px-1.5 py-0.5 rounded z-20">7.5h</div></div>
-              <div class="bar-col group" style="height: 80%;"><div class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[10px] font-bold px-1.5 py-0.5 rounded z-20">8.0h</div></div>
-            </div>
-
-            <!-- X-Axis Labels -->
-            <div class="flex justify-between text-[10px] font-bold text-slate-400 mt-2 px-1">
-              <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
-            </div>
+            <h3 class="text-lg font-black text-white tracking-tight">Calendar & Shift Agenda</h3>
+            <p class="text-xs text-slate-400 font-medium">Select any date to inspect shift details, clock-in status, and scheduled events.</p>
           </div>
-
-          <!-- Summary Pill -->
-          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-between text-xs">
-            <span class="font-bold text-slate-500">Average Duration:</span>
-            <span class="font-extrabold text-emerald-600">8h 45m / day</span>
+          
+          <div class="flex items-center gap-3 bg-[#181d2c] px-3.5 py-1.5 rounded-2xl border border-slate-700/60">
+            <button onclick="showToast('Previous month', 'info')" class="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-700/50 transition-all">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+            <span class="text-xs font-black text-white" id="att-calendar-month-year">August 2026</span>
+            <button onclick="showToast('Next month', 'info')" class="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-700/50 transition-all">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </button>
           </div>
         </div>
 
+        <!-- Main Calendar Split Grid (70% Calendar Grid + 30% Agenda Panel) -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          
+          <!-- Left Column: 7-Day Date Grid (Reference Image 2) -->
+          <div class="lg:col-span-2 space-y-4">
+            <div id="att-calendar-grid" class="grid grid-cols-7 gap-2">
+              <!-- Rendered dynamically by attendance.js -->
+            </div>
+          </div>
+
+          <!-- Right Column: Scheduled Shift Agenda & Action Box (Reference Image 2) -->
+          <div class="bg-[#161a27] p-5 rounded-2xl border border-slate-800/80 flex flex-col justify-between space-y-6">
+            
+            <!-- Agenda Panel Container -->
+            <div id="att-agenda-side-panel">
+              <!-- Rendered dynamically by attendance.js -->
+            </div>
+
+            <!-- Clock-in / Clock Out Action Container -->
+            <div id="att-today-action-container" class="pt-2 border-t border-slate-800/60">
+              <!-- Rendered dynamically by attendance.js -->
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- Second Section: Hours per day Bar Chart (Matching DEMURE Theme) -->
+      <section class="demure-card p-6 flex flex-col justify-between space-y-4">
+        <div>
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+            <h3 class="text-sm font-bold text-slate-900">Hours per day</h3>
+            <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">8.0h Target</span>
+          </div>
+
+          <!-- Bar Chart Component -->
+          <div class="bar-chart-container border-b border-slate-200 pb-2">
+            <div class="bar-col group" style="height: 60%;"><div class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[10px] font-bold px-1.5 py-0.5 rounded z-20">6.0h</div></div>
+            <div class="bar-col group" style="height: 85%;"><div class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[10px] font-bold px-1.5 py-0.5 rounded z-20">8.5h</div></div>
+            <div class="bar-col group" style="height: 40%;"><div class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[10px] font-bold px-1.5 py-0.5 rounded z-20">4.0h</div></div>
+            <div class="bar-col group" style="height: 90%;"><div class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[10px] font-bold px-1.5 py-0.5 rounded z-20">9.0h</div></div>
+            <div class="bar-col group" style="height: 95%;"><div class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[10px] font-bold px-1.5 py-0.5 rounded z-20">9.5h</div></div>
+            <div class="bar-col group" style="height: 75%;"><div class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[10px] font-bold px-1.5 py-0.5 rounded z-20">7.5h</div></div>
+            <div class="bar-col group" style="height: 80%;"><div class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[10px] font-bold px-1.5 py-0.5 rounded z-20">8.0h</div></div>
+          </div>
+
+          <!-- X-Axis Labels -->
+          <div class="flex justify-between text-[10px] font-bold text-slate-400 mt-2 px-1">
+            <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+          </div>
+        </div>
+
+        <!-- Summary Pill -->
+        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-between text-xs">
+          <span class="font-bold text-slate-500">Average Duration:</span>
+          <span class="font-extrabold text-emerald-600">8h 45m / day</span>
+        </div>
       </section>
 
       <!-- Bottom Card: Timesheet Table (Matching DEMURE PDF Image) -->
