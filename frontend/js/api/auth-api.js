@@ -21,15 +21,22 @@ const AuthAPI = {
     }
 
     // Valid demo credentials or any valid email for testing
-    const employee = state.currentEmployee;
+    const employee = state.currentEmployee || (state.employees && state.employees.find(e => e.email === email)) || (state.employees && state.employees[0]) || {
+      id: "EMP001",
+      name: "Aayush Sharma",
+      email: "aayush.sharma@dayflow.demo",
+      profilePicture: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
+      department: "Engineering & Technology"
+    };
+
     const authPayload = {
       user: {
-        id: employee.id,
-        name: employee.name,
+        id: employee.id || "EMP001",
+        name: employee.name || "Aayush Sharma",
         email: email,
         role: "EMPLOYEE",
-        avatar: employee.profilePicture,
-        department: employee.department
+        avatar: employee.profilePicture || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
+        department: employee.department || "Engineering & Technology"
       },
       token: "mock-jwt-employee-token-998822"
     };

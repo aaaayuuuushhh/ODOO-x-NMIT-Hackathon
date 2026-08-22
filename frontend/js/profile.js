@@ -157,7 +157,7 @@ function setupAvatarModal() {
 function openAvatarModal() {
   const modal = document.getElementById("avatar-upload-modal");
   const state = DayflowStore.loadState();
-  const currentPic = state.currentEmployee.profilePicture;
+  const currentPic = (state.currentEmployee && state.currentEmployee.profilePicture) || (state.employees && state.employees[0] && state.employees[0].profilePicture) || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80";
   const modalPreview = document.getElementById("prof-avatar-modal-preview");
 
   selectedAvatarDataUrl = currentPic;

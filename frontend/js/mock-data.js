@@ -287,17 +287,37 @@ const STORAGE_KEY = "DAYFLOW_APP_DATA_V2";
 
 function loadState() {
   const raw = localStorage.getItem(STORAGE_KEY);
+  let state;
   if (!raw) {
-    saveState(DEFAULT_MOCK_DATA);
-    return JSON.parse(JSON.stringify(DEFAULT_MOCK_DATA));
+    state = JSON.parse(JSON.stringify(DEFAULT_MOCK_DATA));
+  } else {
+    try {
+      state = JSON.parse(raw);
+    } catch (e) {
+      console.error("Failed to parse Dayflow local storage, resetting to default.", e);
+      state = JSON.parse(JSON.stringify(DEFAULT_MOCK_DATA));
+    }
   }
-  try {
-    return JSON.parse(raw);
-  } catch (e) {
-    console.error("Failed to parse Dayflow local storage, resetting to default.", e);
-    saveState(DEFAULT_MOCK_DATA);
-    return JSON.parse(JSON.stringify(DEFAULT_MOCK_DATA));
+
+  // Ensure currentEmployee is always populated
+  if (!state.currentEmployee && state.employees && state.employees.length > 0) {
+    const emp = state.employees[0];
+    state.currentEmployee = {
+      ...emp,
+      salaryStructure: {
+        basicSalary: emp.salary ? emp.salary.basic : 45000,
+        hra: emp.salary ? emp.salary.hra : 22500,
+        specialAllowance: emp.salary ? emp.salary.da : 12500,
+        conveyanceAllowance: 3000,
+        pfDeduction: emp.salary ? emp.salary.deductions : 5400,
+        taxDeduction: 4200,
+        grossSalary: emp.salary ? emp.salary.gross : 83400,
+        netSalary: emp.salary ? emp.salary.net : 78000
+      }
+    };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   }
+  return state;
 }
 
 function saveState(data) {
