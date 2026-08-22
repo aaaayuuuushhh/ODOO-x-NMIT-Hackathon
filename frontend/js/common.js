@@ -82,7 +82,13 @@ function renderNavigation() {
   const headerContainer = document.getElementById("dayflow-header");
 
   const state = DayflowStore.loadState();
-  const employee = state.currentEmployee;
+  const employee = state.currentEmployee || (state.employees && state.employees[0]) || {
+    id: "EMP001",
+    name: "Aayush Sharma",
+    email: "aayush.sharma@dayflow.demo",
+    profilePicture: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
+    department: "Engineering & Technology"
+  };
   const currentPath = window.location.pathname;
 
   // Render Sidebar (Matching DEMURE dark sidebar)

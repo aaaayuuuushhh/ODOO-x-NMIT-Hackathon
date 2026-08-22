@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HR Notifications — DEMURE HRMS</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Global Custom Styles -->
+  <link rel="stylesheet" href="../css/styles.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#f4f5f8] text-slate-900 min-h-screen flex">
+
+  <!-- Persistent Dark HR Sidebar (#181920) -->
+  <aside id="dayflow-sidebar" class="w-64 shrink-0 hidden lg:block h-screen sticky top-0 z-40 bg-[#181920]"></aside>
+
+  <!-- Main Content Layout Area -->
+  <div class="flex-1 flex flex-col min-w-0">
+    
+    <!-- Top Dark HR Header (#121319) with Employee Switcher Dropdown -->
+    <div id="dayflow-header"></div>
+
+    <!-- Main Workspace Area -->
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-5xl mx-auto w-full space-y-6">
+
+      <!-- Header Title & Mark All Read Button -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">HR Notifications</h1>
+          <p class="text-xs text-slate-500 font-semibold mt-0.5">Stay informed about leave requests, attendance alerts, and profile updates.</p>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="toggleUnreadFilter()" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs hover:bg-slate-200 transition-all">
+            Toggle Unread Only
+          </button>
+          <button onclick="handleMarkAllRead()" class="px-3.5 py-2 rounded-xl bg-purple-600 text-white font-bold text-xs hover:bg-purple-700 shadow-md transition-all">
+            Mark All as Read
+          </button>
+        </div>
+      </div>
+
+      <!-- Notifications List Card -->
+      <section class="demure-card p-6 space-y-4">
+        <div id="hr-notif-list" class="space-y-3">
+          <!-- Rendered dynamically by hr-notifications.js -->
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Core Scripts -->
+  <script src="../js/mock-data.js"></script>
+  <script src="../js/state.js"></script>
+  <script src="../js/api/config.js"></script>
+  <script src="../js/api/auth-api.js"></script>
+  <script src="../js/api/notification-api.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/hr-common.js"></script>
+  <script src="../js/hr-notifications.js"></script>
+
+</body>
+</html>
