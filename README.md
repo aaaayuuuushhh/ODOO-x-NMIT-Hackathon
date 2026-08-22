@@ -74,27 +74,20 @@ Employees get a self-service workspace, while HR/Admin users get organization-wi
 
 ## HR Employee Management
 
-> Add the final HR Employee Management screenshot here.
+<img width="1600" height="757" alt="profile" src="https://github.com/user-attachments/assets/8dc9ae4d-f756-4622-8617-2d6c545f0f1c" />
 
-```text
-docs/screenshots/hr-employees.png
-```
 
 ## HR Attendance
 
-> Add the final HR Attendance screenshot here.
+<img width="1600" height="762" alt="att" src="https://github.com/user-attachments/assets/26a91535-688b-45e5-b183-57bc5cb4b8c1" />
 
-```text
-docs/screenshots/hr-attendance.png
-```
 
 ## HR Leave Approval
 
-> Add the final HR Leave Approval screenshot here.
+<img width="1600" height="752" alt="lea" src="https://github.com/user-attachments/assets/8ebff7c2-e343-43a2-96db-09ee921847a3" />
+<img width="474" height="487" alt="le" src="https://github.com/user-attachments/assets/247284b7-f122-4f0d-ad72-841fe54e61ad" />
 
-```text
-docs/screenshots/hr-leave.png
-```
+
 
 ---
 
